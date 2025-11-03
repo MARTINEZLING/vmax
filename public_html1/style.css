@@ -1,0 +1,1266 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Colors - Dark Theme (Industrial Professional) */
+    --background: hsl(0, 0%, 10%);
+    --foreground: hsl(0, 0%, 95%);
+    --border: hsl(0, 0%, 20%);
+    --card: hsl(0, 0%, 14%);
+    --card-foreground: hsl(0, 0%, 95%);
+    --card-border: hsl(0, 0%, 22%);
+    --primary: hsl(45, 95%, 52%); /* Safety Yellow */
+    --primary-foreground: hsl(0, 0%, 10%);
+    --muted: hsl(0, 0%, 18%);
+    --muted-foreground: hsl(0, 0%, 65%);
+    --accent: hsl(0, 0%, 20%);
+    --accent-foreground: hsl(0, 0%, 90%);
+    
+    /* Spacing */
+    --container-max-width: 1280px;
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 0.75rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    
+    /* Border Radius */
+    --radius: 0.5rem;
+    
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-normal: 300ms ease;
+    --transition-slow: 500ms ease;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Arial', sans-serif;
+    background-color: var(--background);
+    color: var(--foreground);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* Typography */
+.text-primary {
+    color: var(--primary);
+}
+
+/* Navigation */
+#navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transition: all var(--transition-normal);
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent);
+}
+
+#navbar.scrolled {
+    background-color: rgba(26, 26, 26, 0.98);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-content {
+    display: flex;
+    align-items: center;
+    /* use a neutral start so we can control exact visual placement with ordering
+       Contact button will be visually on the left and logo on the right for RTL */
+    justify-content: flex-start;
+    height: 4.2rem;
+    transition: height var(--transition-normal);
+    gap: 1rem; /* slightly larger gap so elements aren't attached */
+    padding: 0 0.75rem;
+}
+
+#navbar.scrolled .nav-content {
+    height: 5rem;
+}
+
+.nav-logo {
+  height: 4.5rem;
+  width: auto;
+  display: block;
+  opacity: 1;
+  transition: all var(--transition-normal);
+}
+
+/* Put logo visually on the right and contact button on the left (RTL layout) */
+.nav-logo {
+    order: 2;
+}
+
+#navbar.scrolled .nav-logo {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.nav-links { display: none !important; } /* tabs removed per request */
+
+/* Make each tab take roughly the same space */
+.nav-links .nav-link {
+    flex: 1 1 0;
+    text-align: center;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem; /* slightly larger on desktop */
+    transition: all var(--transition-fast);
+    cursor: pointer;
+    padding: 0.45rem 0.75rem;
+    border-radius: var(--radius);
+    white-space: nowrap;
+}
+
+#navbar.scrolled .nav-link {
+    color: var(--foreground);
+}
+
+.nav-link:hover {
+    color: var(--primary);
+    background-color: rgba(255,255,255,0.03);
+}
+
+.contact-btn {
+    padding: 0.45rem 1rem;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border: none;
+    border-radius: var(--radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-size: 0.95rem;
+    opacity: 1;
+    transform: scale(1);
+    white-space: nowrap;
+    min-width: 110px;
+    text-align: center;
+}
+
+/* make contact button appear on the left side and add breathing space */
+.contact-btn {
+    order: 1;
+    /* margin-inline-start: auto will push the button away from the start edge
+       and create space between it and the logo in RTL. This keeps the layout
+       stable and ensures the logo sits on the right */
+    margin-inline-start: auto;
+    margin-inline-end: 0.5rem;
+}
+
+#navbar.scrolled .contact-btn {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.contact-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(251, 191, 54, 0.3);
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    min-height: 80vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, hsl(0, 0%, 8%), hsl(0, 0%, 12%), hsl(0, 0%, 0%));
+}
+
+.hero-overlay-1,
+.hero-overlay-2 {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.hero-overlay-1 {
+    background: radial-gradient(circle at 30% 50%, rgba(251, 191, 36, 0.08), transparent 50%);
+}
+
+.hero-overlay-2 {
+    background: radial-gradient(circle at 70% 50%, rgba(251, 191, 36, 0.05), transparent 50%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding-top: 5.5rem;
+    padding-bottom: 2.5rem;
+}
+
+.hero-logo-wrapper {
+    margin-bottom: 1.25rem;
+}
+
+.hero-logo {
+    height: 11rem;
+    margin: 0 auto;
+    filter: drop-shadow(0 25px 25px rgba(0, 0, 0, 0.6));
+}
+
+.hero-title {
+    font-size: 1.375rem;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 1.25rem;
+    line-height: 1.5;
+}
+
+.hero-description {
+    max-width: 56rem;
+    margin: 0 auto 1.75rem;
+}
+
+.hero-desc-1 {
+    font-size: 1.0625rem;
+    color: hsl(0, 0%, 88%);
+    font-weight: 600;
+    margin-bottom: 0.625rem;
+}
+
+.hero-desc-2 {
+    font-size: 0.9375rem;
+    color: hsl(0, 0%, 82%);
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.5rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    min-height: 2.25rem;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(251, 191, 54, 0.3);
+}
+
+.btn-whatsapp {
+    background-color: #16a34a;
+    color: white;
+    border-color: #16a34a;
+}
+
+.btn-whatsapp:hover {
+    background-color: #15803d;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(22, 163, 74, 0.3);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--foreground);
+    border-color: var(--border);
+}
+
+.btn-outline:hover {
+    background-color: var(--accent);
+    border-color: var(--accent-foreground);
+}
+
+.btn-sm {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+    min-height: 2rem;
+    white-space: nowrap; /* keep text on one line */
+}
+
+.btn .icon {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+/* Sections */
+section {
+    padding: 3rem 0;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 0.875rem;
+}
+
+.section-divider {
+    width: 5rem;
+    height: 0.375rem;
+    background-color: var(--primary);
+    margin: 0 auto 1.75rem;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--muted-foreground);
+    font-size: 1.125rem;
+    max-width: 48rem;
+    margin: 0 auto 2rem;
+}
+
+/* About Section */
+.about {
+    background: linear-gradient(to bottom, var(--background), var(--muted));
+}
+
+.about-intro {
+    max-width: 72rem;
+    margin: 0 auto 2rem;
+}
+
+.about-main {
+    font-size: 1.375rem;
+    line-height: 1.7;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.about-location {
+    font-size: 1.125rem;
+    color: var(--muted-foreground);
+    text-align: center;
+}
+
+.about-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+/* Cards */
+.card {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  background-color: var(--card) !important;
+  border: 1px solid var(--card-border) !important;
+  border-radius: var(--radius) !important;
+  padding: 1rem !important;
+  min-height: 72px !important;
+  width: 100% !important;
+  padding-left: 5rem !important;
+  text-align: right !important;
+  gap: 0.5rem !important;
+}.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Icons removed */
+.card-icon-wrapper {
+    display: none;
+}
+
+.card-icon-primary .card-icon,
+.card-icon-whatsapp .card-icon,
+.card-icon-facebook .card-icon {
+    display: none;
+}
+
+/* Facebook card specific layout: make button appear on the left and text on the right
+   without changing other card layouts. Keep spacing and vertical rhythm intact. */
+.card.card-facebook .card-body {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 0.5rem !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+}
+
+.card.card-facebook .card-meta {
+    text-align: right !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    margin: 0 !important;
+}
+
+.card.card-facebook .card-facebook-btn {
+    /* ensure the button is visually to the left of the text in RTL */
+    white-space: nowrap;
+}
+
+/* Force nav layout to be visually: contact button on the left, logo on the right.
+   Using row-reverse ensures visual order regardless of source order and
+   it overrides previous .nav-content rules. Placed near the end to have higher
+   precedence than earlier declarations. */
+#navbar .nav-content {
+    flex-direction: row-reverse;
+    justify-content: flex-start; /* keep items starting from the right after reverse */
+    gap: 1rem;
+}
+
+/* Also add an explicit rule for the button to ensure it sits at the left edge
+   (after row-reverse the first child becomes rightmost, so we keep spacing stable).
+   No change to visual styling, only ensures consistent spacing. */
+#navbar .contact-btn {
+    margin-inline-start: 0; /* reset earlier auto if present */
+    margin-inline-end: 0.5rem;
+}
+
+/* Make the facebook card body render with the button on the left and the text on the right
+   by reversing the row direction for that inner container. This doesn't change the DOM. */
+.card.card-facebook .card-body {
+    flex-direction: row-reverse;
+}
+
+/* Absolute positioning fallback to guarantee exact placement regardless of flex/layout
+   This ensures the logo is always on the right edge and the contact button on the left edge. */
+#navbar .nav-content {
+    position: relative;
+}
+
+#navbar .nav-logo {
+    position: absolute;
+    right: 0.75rem; /* distance from right edge */
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1010;
+}
+
+#navbar .contact-btn {
+    position: absolute;
+    left: 0.75rem; /* distance from left edge */
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1010;
+}
+
+/* Facebook card: pin the 'تابعنا' button to the left side of the card to guarantee it's left
+   and move the textual content to the right to avoid overlap. */
+.card.card-facebook {
+    position: relative;
+}
+
+.card.card-facebook .card-facebook-btn {
+    position: absolute;
+    left: 1rem; /* place button near the left inner edge of the card */
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.card.card-facebook .card-body {
+    /* add left padding so the button doesn't overlap card meta */
+    padding-left: 6rem;
+}
+
+.card.card-facebook .card-meta {
+    margin: 0; /* reset margins to align text nicely on the right */
+}
+
+/* Adjust navbar logo size and ensure it's vertically centered relative to navbar height */
+#navbar .nav-logo {
+    height: 4rem; /* increased so logo is clearer and prominent */
+    max-height: 4rem;
+    right: 0.75rem; /* reinforce placement */
+    top: 50%;
+    /* slightly lift the logo so it doesn't appear low in the bar */
+    transform: translateY(-55%);
+}
+
+/* Hide all icons */
+.card-icon-wrapper,
+.card-icon-primary,
+.card-icon-whatsapp,
+.card-icon-facebook {
+    display: none !important;
+}
+
+/* CONTACT GRID: make all contact cards visually consistent
+   - Button pinned to the left inside each card
+   - Text (title + desc/number) on the right
+   - Icon on the far right
+   - Uniform min-height and vertical centering
+   This uses only CSS so HTML stays untouched for other cards. */
+.contact-grid .card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-left: 6.25rem; /* reserve space for left button */
+    padding-right: 1rem;
+    gap: 1rem;
+    min-height: 72px;
+    text-align: right; /* keep Arabic text right-aligned */
+}
+
+.contact-grid .card > a.btn {
+    position: absolute;
+    left: 1rem; /* pin the button to the left inside card */
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+/* Ensure icons appear at the far right */
+.contact-grid .card .card-icon-wrapper {
+    display: none !important;
+}
+}
+
+/* Group title + text in the middle/right area */
+.contact-grid .card .card-title,
+.contact-grid .card .card-text {
+    order: 2;
+    display: block;
+}
+
+/* Small responsive tweak: ensure cards remain consistent on narrow screens */
+@media (max-width: 640px) {
+    .contact-grid .card {
+        padding-left: 5rem;
+        min-height: 64px;
+        font-size: 0.9rem;
+    }
+    
+    .contact-grid .card > a.btn {
+        left: 0.75rem;
+        font-size: 0.85rem;
+        padding: 0.35rem 0.5rem;
+        min-width: auto;
+    }
+
+    .card-title {
+        font-size: 0.875rem;
+        margin-bottom: 0.125rem;
+    }
+
+    .card-text {
+        font-size: 0.8rem;
+        margin-bottom: 0;
+    }
+
+    .card.card-facebook .card-body {
+        gap: 0.25rem;
+    }
+
+    .card.card-facebook .card-meta {
+        gap: 0.25rem;
+    }
+}
+
+/* Additional mobile optimizations */
+@media (max-width: 420px) {
+    .contact-grid .card {
+        padding-left: 4.5rem;
+        padding-right: 0.75rem;
+        min-height: 60px;
+    }
+
+    .contact-grid .card > a.btn {
+        left: 0.5rem;
+        padding: 0.25rem 0.5rem;
+    }
+
+    .card.card-facebook .card-body {
+        padding-left: 4.5rem;
+    }
+}
+
+.card-icon {
+    /* control svg icon size consistently */
+    width: 1.25rem;
+    height: 1.25rem;
+    display: block;
+}
+
+/* Ensure the title/text don't add extra vertical spacing so cards stay uniform */
+.contact-grid .card .card-title { margin-bottom: 0.25rem; }
+.contact-grid .card .card-text { margin: 0; }
+
+.card-title {
+    font-weight: bold;
+    font-size: 0.9375rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-text {
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.5;
+}
+
+/* Products Section */
+.products {
+    background: linear-gradient(to bottom, var(--muted), var(--background));
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    max-width: 87.5rem;
+    margin: 0 auto;
+}
+
+.product-card {
+    background-color: var(--card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.product-image-wrapper {
+    position: relative;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.1);
+}
+
+.product-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.5), transparent);
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+}
+
+.product-card:hover .product-overlay {
+    opacity: 1;
+}
+
+.product-overlay p {
+    color: white;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.product-content {
+    padding: 0.75rem;
+    background-color: var(--card);
+}
+
+.product-header {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.product-icon {
+    padding: 0.375rem;
+    background-color: rgba(251, 191, 54, 0.15);
+    border-radius: var(--radius);
+    flex-shrink: 0;
+}
+
+.product-icon svg {
+    width: 1rem;
+    height: 1rem;
+    color: var(--primary);
+}
+
+.product-name {
+    font-weight: bold;
+    font-size: 0.9375rem;
+    margin-bottom: 0.25rem;
+}
+
+.product-desc {
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Contact Section */
+.contact {
+    background: linear-gradient(to bottom, var(--background), var(--muted));
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    max-width: 72rem;
+    margin: 0 auto;
+}
+
+/* Centralized social buttons row used in contact area */
+.social-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    margin: 1.25rem 0 1.75rem 0;
+    flex-wrap: nowrap;
+}
+
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    background-color: var(--card-border);
+    color: var(--foreground);
+    transition: transform var(--transition-fast), background-color var(--transition-fast);
+    text-decoration: none;
+}
+
+.social-btn svg { width: 1.25rem; height: 1.25rem; display: block; }
+
+.social-btn:hover { transform: translateY(-3px); }
+
+/* Specific social colors (optional) */
+.social-btn.facebook { background: #1877F2; color: #fff; }
+.social-btn.tiktok { background: #111; color: #fff; }
+.social-btn.instagram { background: linear-gradient(45deg,#feda75,#d62976,#962fbf); color: #fff; }
+
+/* Ensure contact buttons inside contact cards don't wrap */
+.contact .btn, .contact .btn-sm { white-space: nowrap; }
+
+/* Make contact card buttons consistent size and centered */
+.contact .card .btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 140px;
+    padding: 0.45rem 0.9rem;
+}
+
+.contact .card .btn-sm { min-width: 120px; padding: 0.35rem 0.75rem; }
+
+/* Footer */
+.footer {
+    background: linear-gradient(to bottom, var(--muted), var(--card));
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 0;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.footer-logo {
+    height: 7rem;
+    opacity: 0.9;
+    margin-bottom: 0.875rem;
+}
+
+.footer-tagline {
+    color: var(--muted-foreground);
+    font-size: 1.0625rem;
+    max-width: 28rem;
+}
+
+.footer-copyright {
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+    text-align: center;
+}
+
+.footer-copyright p {
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+}
+
+/* Responsive Design */
+@media (min-width: 640px) {
+    .hero-logo {
+        height: 13rem;
+    }
+    
+    .hero-title {
+        font-size: 1.625rem;
+    }
+    
+    .hero-desc-1 {
+        font-size: 1.1875rem;
+    }
+    
+    .hero-desc-2 {
+        font-size: 1.0625rem;
+    }
+    
+    .nav-link {
+        font-size: 1rem;
+    }
+    
+    .contact-btn {
+        font-size: 1rem;
+    }
+    
+    .section-title {
+        font-size: 2.25rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .nav-content {
+        height: 5rem;
+    }
+    
+    .nav-logo {
+        height: 3.5rem;
+    }
+    
+    .nav-links {
+        gap: 1.5rem;
+    }
+    
+    .hero {
+        min-height: 90vh;
+        align-items: center;
+    }
+    
+    .hero-content {
+        padding-top: 3rem;
+    }
+    
+    .hero-logo {
+        height: 17rem;
+    }
+    
+    .hero-logo-wrapper {
+        margin-bottom: 1.5rem;
+    }
+    
+    .hero-title {
+        font-size: 2.125rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .hero-desc-1 {
+        font-size: 1.3125rem;
+    }
+    
+    .hero-desc-2 {
+        font-size: 1.1875rem;
+    }
+    
+    .hero-description {
+        margin-bottom: 2rem;
+    }
+    
+    .btn {
+        font-size: 1.125rem;
+        padding: 0.75rem 2.5rem;
+    }
+    
+    .section-title {
+        font-size: 2.75rem;
+    }
+    
+    .section-subtitle {
+        font-size: 1.1875rem;
+    }
+    
+    .about-main {
+        font-size: 1.625rem;
+    }
+    
+    .about-location {
+        font-size: 1.25rem;
+    }
+    
+    .about-cards {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+    
+    .card {
+        padding: 1.75rem;
+    }
+    
+    .card-icon-wrapper {
+        padding: 0.875rem;
+        margin-bottom: 0.875rem;
+    }
+    
+    .card-icon {
+        width: 2.25rem;
+        height: 2.25rem;
+    }
+    
+    .card-title {
+        font-size: 1.125rem;
+        margin-bottom: 0.625rem;
+    }
+    
+    .card-text {
+        font-size: 1rem;
+        margin-bottom: 0.875rem;
+    }
+    
+    .products-grid {
+        gap: 1.75rem;
+    }
+    
+    .product-content {
+        padding: 1.25rem;
+    }
+    
+    .product-header {
+        gap: 0.875rem;
+    }
+    
+    .product-icon {
+        padding: 0.625rem;
+    }
+    
+    .product-icon svg {
+        width: 1.375rem;
+        height: 1.375rem;
+    }
+    
+    .product-name {
+        font-size: 1.125rem;
+    }
+    
+    .product-desc {
+        font-size: 0.9375rem;
+    }
+    
+    .contact-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+    
+    .footer-logo {
+        height: 8.5rem;
+    }
+    
+    .footer-tagline {
+        font-size: 1.125rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero-logo {
+        height: 19rem;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-desc-1 {
+        font-size: 1.4375rem;
+    }
+    
+    .hero-desc-2 {
+        font-size: 1.25rem;
+    }
+    
+    .section-title {
+        font-size: 3rem;
+    }
+    
+    .about-main {
+        font-size: 1.75rem;
+    }
+    
+    .about-location {
+        font-size: 1.375rem;
+    }
+    
+    .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .contact-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+    
+    .footer-logo {
+        height: 9rem;
+    }
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Utility Classes */
+.hidden {
+    display: none;
+}
+
+/* Mobile fixes: improve layout, touch targets and stacking for small screens */
+@media (max-width: 639px) {
+    /* Navbar adjustments */
+    .nav-content {
+        padding: 0 0.5rem;
+        height: 4.5rem;
+        gap: 0.5rem;
+    }
+
+    /* Make logo visible on small screens (was hidden until scroll on desktop) */
+    .nav-logo {
+        opacity: 1 !important;
+        transform: scale(1) !important;
+        height: 2.75rem;
+        margin-right: 0.5rem;
+    }
+
+    /* Compact link layout - keep single row and allow horizontal scroll if needed */
+    .nav-links {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: center;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; /* hide scrollbar for firefox */
+    }
+
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-link {
+        font-size: 0.95rem;
+        padding: 0.45rem 0.6rem;
+        min-width: 80px;
+    }
+
+    .contact-btn {
+        opacity: 1 !important;
+        transform: scale(1) !important;
+        padding: 0.4rem 0.85rem;
+        font-size: 0.92rem;
+        min-width: 90px;
+    }
+
+    /* Hero adjustments: reduce height and make content readable on small screens */
+    .hero {
+        min-height: 60vh;
+        align-items: flex-start;
+        padding-top: 3.5rem;
+    }
+
+    .hero-content {
+        padding-top: 4.5rem;
+    }
+
+    .hero-logo {
+        height: 8rem;
+    }
+
+    .hero-title {
+        font-size: 1.25rem;
+        padding: 0 1rem;
+        line-height: 1.4;
+    }
+
+    .hero-description {
+        max-width: 100%;
+        padding: 0 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero-desc-1 {
+        font-size: 1rem;
+    }
+
+    .hero-desc-2 {
+        font-size: 0.95rem;
+    }
+
+    /* Buttons stack and become easier to tap */
+    .hero-buttons {
+        padding: 0 1rem;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        max-width: 22rem;
+        justify-content: center;
+    }
+
+    /* About section: single column */
+    .about-cards {
+        grid-template-columns: 1fr;
+        gap: 0.875rem;
+        margin-top: 1.25rem;
+    }
+
+    /* Products: single column grid and larger images for readability */
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 0.875rem;
+        padding: 0 0.5rem;
+    }
+
+    .product-image-wrapper {
+        aspect-ratio: 16/9;
+    }
+
+    .product-content {
+        padding: 1rem;
+    }
+
+    .product-header {
+        gap: 0.5rem;
+        align-items: center;
+    }
+
+    .product-name {
+        font-size: 1rem;
+    }
+
+    .product-desc {
+        font-size: 0.9rem;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+
+    /* Contact: single column and better spacing */
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+        padding: 0 0.5rem;
+    }
+
+    /* Cards: larger touch targets and left-aligned content for readability */
+    .card {
+        padding: 1rem;
+        text-align: left;
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+    }
+
+    .card .card-icon-wrapper {
+        flex-shrink: 0;
+    }
+
+    .card-title {
+        font-size: 1rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .card-text {
+        font-size: 0.95rem;
+    }
+
+    /* Footer compact layout */
+    .footer-content {
+        padding: 0 1rem;
+    }
+
+    .footer-logo {
+        height: 5rem;
+    }
+
+    .footer-tagline {
+        font-size: 0.95rem;
+    }
+
+    /* General container padding for small screens */
+    .container {
+        padding: 0 0.75rem;
+    }
+
+    /* Prevent font size adjustments on mobile browsers */
+    html, body {
+        -webkit-text-size-adjust: 100%;
+    }
+}
+/* End mobile fixes */
+
+/* Override: force all contact card icons to share identical placement & alignment
+   This fixes cases where some cards (facebook / tiktok) had different DOM structure
+   and ended up with misaligned icon boxes. High-specificity + !important to beat
+   other conflicting rules. */
+.contact-grid .card .card-icon-wrapper {
+    position: relative !important;
+    order: 3 !important; /* keep icons visually at the end (far-right in RTL) */
+    width: 3.2rem !important;
+    height: 3.2rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0.35rem !important;
+    border-radius: 0.6rem !important;
+    margin-left: 1rem !important; /* space between icon and text */
+    margin-right: 0 !important;
+    align-self: center !important;
+    top: auto !important; /* cancel any absolute offsets that might exist */
+    transform: none !important;
+}
+
+/* Ensure facebook and similar special cards don't have extra vertical offsets */
+.card.card-facebook .card-icon-wrapper,
+.card .card-icon-wrapper.card-icon-primary,
+.card .card-icon-wrapper.card-icon-facebook,
+.card .card-icon-wrapper.card-icon-whatsapp {
+    margin-bottom: 0 !important;
+}
+

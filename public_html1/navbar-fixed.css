@@ -1,0 +1,56 @@
+/* === Fixed Navbar & Logo - No Movement === */
+#navbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 4rem !important;
+    z-index: 1000 !important;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.2)) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+#navbar .nav-content {
+    position: static !important;
+    width: 100% !important;
+    height: 5rem !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+#navbar .nav-logo {
+    position: fixed !important;
+    right: 1rem !important;
+    top: 0.3rem !important;
+    height: 3.6rem !important;
+    width: auto !important;
+    transform: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    z-index: 1010 !important;
+}
+
+#navbar .contact-btn {
+    position: fixed !important;
+    left: 1rem !important;
+    top: 1.25rem !important;
+    transform: none !important;
+    transition: none !important;
+    z-index: 1010 !important;
+}
+
+/* Kill ALL animations/transitions */
+#navbar *,
+#navbar.scrolled *,
+.nav-logo,
+.nav-content,
+.contact-btn {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+}
